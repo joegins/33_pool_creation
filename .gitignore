@@ -1,0 +1,5 @@
+   __pycache__/
+   *.pyc
+   *.pyo
+   nfl_bye_weeks.json
+   *.csv
