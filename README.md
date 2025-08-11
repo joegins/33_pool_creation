@@ -1,6 +1,6 @@
 # 33 Pool Schedule Generator
 
-A Python script that generates a "33 Pool" schedule for an NFL season, where 32 entrants are assigned NFL teams each week with specific constraints.
+A Python script that generates a "33 Pool" schedule for an NFL season, where 32 entrants are assigned NFL teams each week with specific constraints. This is different from pools where each entrant is assigned a team at the beginning of the season.
 
 ## Overview
 
