@@ -1,5 +1,11 @@
-   __pycache__/
-   *.pyc
-   *.pyo
-   nfl_bye_weeks.json
-   *.csv
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated files
+*.csv
+*.json
+
+# OS
+.DS_Store
