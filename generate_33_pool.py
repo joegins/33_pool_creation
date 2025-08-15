@@ -34,9 +34,14 @@ POOL_CONFIG = {
     "min_unique_teams_per_entrant": 16
 }
 
-CACHE_FILE = "nfl_bye_weeks.json"
+# Get current year
+CURRENT_YEAR = datetime.datetime.now().year
+
+CACHE_FILE = f"nfl_bye_weeks_{CURRENT_YEAR}.json"
 ESPN_API_BASE_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 API_REQUEST_DELAY = 0.5  # seconds between API calls
+
+
 
 
 class ScheduleValidator:
@@ -621,14 +626,12 @@ def main():
     random.seed(SEED)
     print(f"Random seed set to {SEED} for reproducibility")
     
-    # Get current year
-    current_year = datetime.datetime.now().year
-    print(f"Current year: {current_year}")
+    print(f"Current year: {CURRENT_YEAR}")
     
     try:
         # Fetch or load bye week data
         bye_week_fetcher = ByeWeekFetcher()
-        bye_weeks = bye_week_fetcher.get_bye_weeks(current_year)
+        bye_weeks = bye_week_fetcher.get_bye_weeks(CURRENT_YEAR)
         
         # Display bye week information
         print(f"\nBye weeks loaded for {len(bye_weeks)} teams:")
@@ -657,7 +660,7 @@ def main():
             return
         
         # Generate dynamic filename based on current year
-        filename = f"{current_year}_33_pool.csv"
+        filename = f"{CURRENT_YEAR}_33_pool.csv"
         
         # Prompt for save
         while True:
